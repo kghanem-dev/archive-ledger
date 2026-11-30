@@ -1,0 +1,31 @@
+# Licence rule: no raw or cleaned trade data in the repo. The CI data guard enforces
+# this too; these lines are the first line of defence, not the only one.
+out/
+data/
+*.zip
+*.CHECKSUM
+*.parquet
+*.csv
+!tests/fixtures/**/*.csv
+!ledger/**/*.parquet
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
