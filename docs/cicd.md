@@ -1,6 +1,7 @@
 # CI/CD design
 
-Status: **draft, awaiting approval.** No workflow is written until this page is approved.
+Status: **Stage A approved by the owner on 2026-12-04 and built** (`.github/workflows/ci.yml`:
+`lint`, `test`, `security`, `data-guard`). Stages B–D are still drafts.
 Stage A is specified in full. Stages B–D are outlines taken from the kickoff brief; each
 is re-read against current vendor documentation and re-approved when its phase starts.
 
@@ -56,14 +57,14 @@ Deploy mechanics (revisions, smoke test before traffic, rollback) are in `docs/d
 
 | Job | What it does | Fails when |
 |---|---|---|
-| `lint` | ruff check and format check; type check; sqlfluff on `sql/` | Any finding |
-| `test-duckdb` | Unit and rule tests on DuckDB; coverage reported for human-only modules | A test fails |
+| `lint` | ruff check and format check; mypy (strict). sqlfluff is added with the first SQL file | Any finding |
+| `test` | Unit tests now; rule tests on DuckDB from Phase 1. Coverage reported, not gated | A test fails |
 | `test-spark` | Rule tests for the four Spark-ported rules (R3, R6, R9, R10) on local PySpark | A ported rule disagrees with its DuckDB original. Added in Phase 3 |
 | `container` | Builds each image, scans it, starts it, calls `/healthz` and one known query against the fixture ledger | Build, scan or smoke failure. Added in Phase 2 |
 | `bicep` | Bicep build and lint | Build error or lint finding. Skipped until `infra/` exists |
-| `security` | gitleaks, pip-audit, actionlint | A secret, a known-vulnerable dependency, or an invalid workflow |
+| `security` | gitleaks over the full history, pip-audit on the lockfile, actionlint. The two binaries are pinned by version and SHA-256 and bumped by hand | A secret, a known-vulnerable dependency, or an invalid workflow |
 | `data-guard` | Rejects any archive, CSV or Parquet file outside `tests/fixtures/` and `ledger/`, and any file over the size limit | Enforces the licence rule |
-| `ledger-contract` | Compares the ledger schema with the last released version | A breaking change without a version bump |
+| `ledger-contract` | Compares the ledger schema with the last released version | A breaking change without a version bump. Added in Phase 1b |
 
 `integration.yml`: downloads one small pinned real file at run time, verifies its published
 checksum, runs the rules end to end on DuckDB, and compares with recorded results. The file
@@ -76,8 +77,8 @@ tests to satisfy a number.
 ## Open items needing the owner's decision
 
 1. **SQL dialect strategy** (D6, proposed): DuckDB canonical; four rules hand-ported to Spark.
-2. **Size limit** for the data guard. Proposed: 1 MB per file, 5 MB total under `tests/fixtures/`.
-3. **Type checker**: mypy or pyright.
+2. **Size limit** for the data guard: 1 MB per file, 5 MB total under `tests/fixtures/`. Applied as proposed; constants in `tools/data_guard.py`.
+3. **Type checker**: mypy, strict. Applied as proposed.
 4. **One workspace, two bundle targets** (Stage B): confirm against current Databricks guidance.
 5. **Eval thresholds and token cap** (Stage D): set by the owner.
 
