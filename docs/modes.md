@@ -14,3 +14,8 @@ request that adds a file.
 | `ledger/README.md` | Build | AI, owner-reviewed | |
 | `src/ledger_core/sizing.py` | Drive | Docstring: AI. Code: owner | No code yet |
 | `tests/human/` | Owner | Owner | Not started |
+| `pyproject.toml`, `uv.lock`, `.python-version` | Build | AI, owner-reviewed | |
+| `tools/data_guard.py` | Build | AI, owner-reviewed | |
+| `tests/agent/` | Build | AI | |
+| `.github/` | Build | AI, owner-reviewed | |
+| `src/ledger_core/__init__.py` | Build | AI | One-line package marker |

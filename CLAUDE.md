@@ -45,15 +45,15 @@ Priorities, in order: the owner's understanding, an honest repo, speed.
   `pull_request` never `pull_request_target`, a concurrency group on every deploy.
 - Hand-made fixtures live only in `tests/fixtures/`. Public output lives only in `ledger/`.
 
-## Commands (PROPOSED — settled with Stage A of CI)
+## Commands (the last four lines arrive with their phases)
 
 ```
 uv sync                                   # install
 uv run ruff check . && uv run ruff format --check .
-uv run mypy src
+uv run mypy
+uv run pytest                             # unit tests
+uv run python tools/data_guard.py         # rule 4 guard, same as CI
 uv run sqlfluff lint sql
-uv run pytest                             # unit tests, DuckDB engine
 uv run pytest -m spark                    # rule tests on local PySpark
 az bicep build --file infra/main.bicep    # Bicep build and lint
-uv run python tools/data_guard.py         # rule 4 guard, same as CI
 ```
