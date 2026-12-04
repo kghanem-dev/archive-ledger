@@ -29,7 +29,7 @@ Priorities, in order: the owner's understanding, an honest repo, speed.
 9. **Done** means the owner can explain it aloud without notes. Quiz at the end of
    every phase and every CI/CD stage.
 
-## Mode by path (PROPOSED — pending layout approval)
+## Mode by path (layout: `docs/decisions/D12-layout.md`)
 
 - **Drive:** `src/ledger_core/` sizing, parse, timestamps; `sql/rules/` r03, r05, r06
 - **Pair:** the other rules in `sql/rules/` and `src/ledger_core/rules/`, Spark ports,

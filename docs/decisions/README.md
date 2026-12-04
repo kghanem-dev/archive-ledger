@@ -16,3 +16,5 @@ a changed decision gets a new record that supersedes the old one.
 | [D8](D8-agent-retrieval.md) | Retrieval for the triage agent | decided 2026-11-29 |
 | [D9](D9-schedule.md) | Pipeline schedule | decided 2026-11-29 |
 | [D10](D10-cut-scope.md) | Drop R12–R13 and COIN-M? | decided 2026-11-29 |
+| [D11](D11-licence.md) | Licences for code and ledger | decided 2026-12-04 |
+| [D12](D12-layout.md) | Directory layout | decided 2026-12-04 |
