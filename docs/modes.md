@@ -17,5 +17,6 @@ request that adds a file.
 | `pyproject.toml`, `uv.lock`, `.python-version` | Build | AI, owner-reviewed | |
 | `tools/data_guard.py` | Build | AI, owner-reviewed | |
 | `tests/agent/` | Build | AI | |
+| `tests/fixtures/listing/` | Build | AI | Hand-made listing pages for `parse_page` tests |
 | `.github/` | Build | AI, owner-reviewed | |
 | `src/ledger_core/__init__.py` | Build | AI | One-line package marker |

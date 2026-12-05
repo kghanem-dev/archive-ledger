@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Name>data.binance.vision</Name>
+  <Prefix>data/spot/monthly/trades/BTCUSDT/</Prefix>
+  <Marker></Marker>
+  <MaxKeys>1000</MaxKeys>
+  <IsTruncated>false</IsTruncated>
+  <Contents>
+    <Key>data/spot/monthly/trades/BTCUSDT/BTCUSDT-trades-2017-08.zip</Key>
+    <LastModified>2021-06-10T11:38:55.000Z</LastModified>
+    <ETag>&quot;48269b9dbd0068b98cf51764f760e003&quot;</ETag>
+    <Size>1172057</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+  <Contents>
+    <Key>data/spot/monthly/trades/BTCUSDT/BTCUSDT-trades-2017-08.zip.CHECKSUM</Key>
+    <LastModified>2021-06-10T11:38:55.000Z</LastModified>
+    <ETag>&quot;f7b31b86fe551213f4173b9aaf529c06&quot;</ETag>
+    <Size>92</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+  <Contents>
+    <Key>data/spot/monthly/trades/BTCUSDT/BTCUSDT-trades-2017-09.zip</Key>
+    <LastModified>2021-06-10T11:38:56.000Z</LastModified>
+    <ETag>&quot;1dfd55bc8a2328775f820307374f3b5e&quot;</ETag>
+    <Size>3758819</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+  <Contents>
+    <Key>data/spot/monthly/trades/BTCUSDT/BTCUSDT-trades-2017-09.zip.CHECKSUM</Key>
+    <LastModified>2021-06-10T11:38:56.000Z</LastModified>
+    <ETag>&quot;0cb5c003583c7006542c0cbee48aba66&quot;</ETag>
+    <Size>92</Size>
+    <StorageClass>STANDARD</StorageClass>
+  </Contents>
+</ListBucketResult>
