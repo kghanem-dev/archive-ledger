@@ -74,6 +74,22 @@ in Phase 1.
 Coverage is reported, not gated, on human-only modules: a threshold would invite writing
 tests to satisfy a number.
 
+## Known limits of the data guard
+
+The guard decides by file extension, folder and size, on the files as they are at the end
+of a pull request. It cannot see what a file contains. Three gaps follow, none closed:
+
+1. **Data under another extension.** Trade rows in a `.json` or `.txt` file, or pasted
+   into a `.py` file, pass if the file is under 1 MB.
+2. **Real rows saved as a fixture.** A small CSV under `tests/fixtures/` passes whether
+   its rows were made by hand or copied from the archive.
+3. **Added and removed in one pull request.** The guard checks the final files. Pull
+   requests are merged without squashing, so a data file committed and then deleted
+   inside one pull request passes and still lands in history.
+
+What covers them today is review: the owner reads every diff before merging. Scanning
+every commit of a pull request would close the third gap; it is not built.
+
 ## Open items needing the owner's decision
 
 1. **SQL dialect strategy** (D6, proposed): DuckDB canonical; four rules hand-ported to Spark.
